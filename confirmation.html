@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="confirmation-container">
+        <h1>🎟 Booking Confirmed!</h1>
+        <div id="bookingDetails"></div>
+        <button class="btn" onclick="window.location.href='index.html'">Go Back</button>
+        <button class="btn confirm" onclick="alert('🎫 Ticket Downloaded! (Fake)')">Download Ticket</button>
+    </div>
+
+    <script>
+        const booking = JSON.parse(localStorage.getItem('booking'));
+        if (booking) {
+            document.getElementById('bookingDetails').innerHTML = `
+                <p><strong>Movie:</strong> ${booking.movie}</p>
+                <p><strong>Theater:</strong> ${booking.theater}</p>
+                <p><strong>Date:</strong> ${booking.date}</p>
+                <p><strong>Time:</strong> ${booking.time}</p>
+                <p><strong>Seats:</strong> ${booking.seats.join(', ')}</p>
+                <p><strong>Total Price:</strong> ₹${booking.total}</p>
+            `;
+        }
+    </script>
+</body>
+</html>

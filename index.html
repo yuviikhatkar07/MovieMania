@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">🎬 MovieMania</h1>
+      <input type="text" id="searchBar" placeholder="Search for a movie..." />
+    </header>
+
+    <section class="hero">
+      <img src="images/movie1.jpeg" alt="Featured Movie" />
+      <div class="hero-text">
+        <h2>Now Showing: The Dark Knight</h2>
+        <p>Experience the thrill of Gotham's hero in IMAX.</p>
+        <button class="btn" onclick="openBooking('The Dark Knight')">
+          Book Now
+        </button>
+      </div>
+    </section>
+
+    <section class="movies">
+      <h2>Now Running</h2>
+      <div class="movie-grid" id="movieGrid">
+        <div class="movie-card" data-title="The Dark Knight">
+          <img src="images/Thamma.jpg" alt="The Dark Knight" />
+          <h3>Thamma</h3>
+          <button class="btn" onclick="openBooking('The Dark Knight')">
+            Book Now
+          </button>
+        </div>
+        <div class="movie-card" data-title="Inception">
+          <img src="images/Kantara.jpg" alt="Inception" />
+          <h3>Kantara - Chapter2</h3>
+          <button class="btn" onclick="openBooking('Inception')">
+            Book Now
+          </button>
+        </div>
+        <div class="movie-card" data-title="Interstellar">
+          <img src="images/movie3.webp" alt="Interstellar" />
+          <h3>Interstellar</h3>
+          <button class="btn" onclick="openBooking('Interstellar')">
+            Book Now
+          </button>
+        </div>
+        <div class="movie-card" data-title="Tenet">
+          <img src="images/movie4.jpg" alt="Tenet" />
+          <h3>Tenet</h3>
+          <button class="btn" onclick="openBooking('Tenet')">Book Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="movies">
+      <h2>Favourite</h2>
+      <div class="movie-grid" id="movieGrid">
+        <div class="movie-card" data-title="The Dark Knight">
+          <img src="images/movie1.jpeg" alt="The Dark Knight" />
+          <h3>The Dark Knight</h3>
+          <button class="btn" onclick="openBooking('The Dark Knight')">
+            Book Now
+          </button>
+        </div>
+        <div class="movie-card" data-title="Inception">
+          <img src="images/movie2.jpg" alt="Inception" />
+          <h3>Inception</h3>
+          <button class="btn" onclick="openBooking('Inception')">
+            Book Now
+          </button>
+        </div>
+        <div class="movie-card" data-title="Interstellar">
+          <img src="images/movie3.webp" alt="Interstellar" />
+          <h3>Interstellar</h3>
+          <button class="btn" onclick="openBooking('Interstellar')">
+            Book Now
+          </button>
+        </div>
+        <div class="movie-card" data-title="Tenet">
+          <img src="images/movie4.jpg" alt="Tenet" />
+          <h3>Tenet</h3>
+          <button class="btn" onclick="openBooking('Tenet')">Book Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="selectedMovie"></h2>
+          <button class="close-btn" onclick="closeBooking()">&times;</button>
+        </div>
+
+        <div class="booking-section">
+          <h3 class="section-title">🏢 Theater Location</h3>
+          <select id="theater" class="booking-select">
+            <option>PVR Cinemas</option>
+            <option>INOX</option>
+            <option>Cinepolis</option>
+          </select>
+        </div>
+
+        <div class="booking-section">
+          <h3 class="section-title">📅 Select Date</h3>
+          <input type="date" id="date" class="booking-input" />
+        </div>
+
+        <div class="booking-section">
+          <h3 class="section-title">⏰ Show Time</h3>
+          <div class="time-slots">
+            <select id="time" class="booking-select">
+              <option>10:00 AM</option>
+              <option>1:00 PM</option>
+              <option>4:00 PM</option>
+              <option>8:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="booking-section">
+          <h3 class="section-title">🎬 Select Seats</h3>
+          <div class="seat-legend">
+            <div class="legend-item">
+              <div class="legend-seat available"></div>
+              <span>Available</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-seat selected"></div>
+              <span>Selected</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-seat booked"></div>
+              <span>Booked</span>
+            </div>
+          </div>
+          <div class="seats" id="seatGrid"></div>
+        </div>
+
+        <div class="booking-summary">
+          <h3 class="summary-title">💰 Total Amount</h3>
+          <div class="total-price-box">
+            <span class="price-label">Total:</span>
+            <span class="price-amount">₹<span id="totalPrice">0</span></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="modal-btn cancel" onclick="closeBooking()">
+            Cancel
+          </button>
+          <button class="modal-btn confirm" onclick="confirmBooking()">
+            Confirm Booking
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <h2>What Our Viewers Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p>
+            🎥 “Loved the seamless booking experience! The seat layout and
+            pricing were super clear.”
+          </p>
+          <h4>- Rohan Mehta</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>
+            🍿 “Feels like Netflix meets BookMyShow! The dark theme is so
+            classy.”
+          </p>
+          <h4>- Aisha Kapoor</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>
+            ⭐ “Booked tickets for Interstellar in seconds — smooth and
+            responsive design.”
+          </p>
+          <h4>- Vikram Sharma</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback">
+      <div class="feedback-container">
+        <!-- Left Side: Quote -->
+        <div class="feedback-quote">
+          <h2>“Your opinion makes our showtime better.”</h2>
+          <p>
+            We’re always improving the experience. Share your thoughts — we’re
+            listening!
+          </p>
+        </div>
+
+        <!-- Right Side: Feedback Form -->
+        <div class="feedback-form">
+          <h3>We’d Love Your Feedback</h3>
+          <form id="feedbackForm" onsubmit="submitFeedback(event)">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+            <textarea
+              id="message"
+              placeholder="Write your feedback..."
+              rows="5"
+              required
+            ></textarea>
+            <button type="submit" class="btn">Submit Feedback</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 MovieMania | Designed with ❤️ and Lots of Coffee for movie lovers</p>
+      <div class="socials">
+        <a href="#">Instagram</a> | <a href="#">Twitter</a> |
+        <a href="#">Facebook</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+      // Feedback form handler
+      function submitFeedback(e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value;
+        alert(`Thank you, ${name}! Your feedback has been submitted.`);
+        document.getElementById("feedbackForm").reset();
+      }
+    </script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
